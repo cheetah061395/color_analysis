@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Season Analyzer</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 420px;
+            min-height: 200px;
+            max-height: 500px;
+            background: linear-gradient(to bottom right, #f8fafc, #f1f5f9);
+            color: #1e293b;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 14px;
+        }
+
+        .popup-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        /* Header */
+        .header {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-dot {
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+        }
+
+        /* Content area */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .content::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .content::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+
+        .section {
+            margin-bottom: 12px;
+        }
+
+        .section-header {
+            font-size: 14px;
+            font-weight: 600;
+            padding-left: 8px;
+            border-left: 3px solid;
+            margin-bottom: 6px;
+        }
+
+        .winter-header { border-left-color: #dbeafe; color: #1d4ed8; }
+        .spring-header { border-left-color: #dcfce7; color: #166534; }
+        .summer-header { border-left-color: #e9d5ff; color: #7c2d12; }
+        .autumn-header { border-left-color: #fed7aa; color: #c2410c; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-left: 16px;
+        }
+
+        .grid-full {
+            grid-column: span 2;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .radio-label:hover.winter { background-color: #eff6ff; }
+        .radio-label:hover.spring { background-color: #f0fdf4; }
+        .radio-label:hover.summer { background-color: #faf5ff; }
+        .radio-label:hover.autumn { background-color: #fff7ed; }
+
+        .radio-label input {
+            width: 14px;
+            height: 14px;
+        }
+
+        .radio-label span {
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .show-all {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 16px;
+        }
+
+        .show-all:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .show-all input {
+            width: 16px;
+            height: 16px;
+        }
+
+        .show-all span {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        /* Buttons */
+        .buttons {
+            padding: 12px;
+            border-top: 1px solid #e2e8f0;
+            background: rgba(248, 250, 252, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 8px;
+        }
+
+        .btn-primary {
+            background: #374151;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1f2937;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+            font-size: 14px;
+            padding: 6px 16px;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #6b7280;
+            text-align: center;
+            min-height: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>
+                <span class="header-dot"></span>
+                Color Season Filter
+            </h1>
+        </div>
+
+        <!-- Filter Content -->
+        <div class="content">
+            <!-- Show All Option -->
+            <label class="show-all">
+                <input 
+                    type="radio" 
+                    name="seasonFilter" 
+                    value="all" 
+                    checked>
+                <span>Show All Seasons</span>
+            </label>
+
+            <!-- Winter Section -->
+            <div class="section">
+                <h3 class="section-header winter-header">❄️ Winter</h3>
+                <div class="grid">
+                    <label class="radio-label winter">
+                        <input type="radio" name="seasonFilter" value="Dark Winter">
+                        <span>Dark Winter</span>
+                    </label>
+                    <label class="radio-label winter">
+                        <input type="radio" name="seasonFilter" value="True Winter">
+                        <span>True Winter</span>
+                    </label>
+                    <label class="radio-label winter grid-full">
+                        <input type="radio" name="seasonFilter" value="Bright Winter">
+                        <span>Bright Winter</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Spring Section -->
+            <div class="section">
+                <h3 class="section-header spring-header">🌸 Spring</h3>
+                <div class="grid">
+                    <label class="radio-label spring">
+                        <input type="radio" name="seasonFilter" value="Light Spring">
+                        <span>Light Spring</span>
+                    </label>
+                    <label class="radio-label spring">
+                        <input type="radio" name="seasonFilter" value="True Spring">
+                        <span>True Spring</span>
+                    </label>
+                    <label class="radio-label spring grid-full">
+                        <input type="radio" name="seasonFilter" value="Bright Spring">
+                        <span>Bright Spring</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Summer Section -->
+            <div class="section">
+                <h3 class="section-header summer-header">☀️ Summer</h3>
+                <div class="grid">
+                    <label class="radio-label summer">
+                        <input type="radio" name="seasonFilter" value="Light Summer">
+                        <span>Light Summer</span>
+                    </label>
+                    <label class="radio-label summer">
+                        <input type="radio" name="seasonFilter" value="True Summer">
+                        <span>True Summer</span>
+                    </label>
+                    <label class="radio-label summer grid-full">
+                        <input type="radio" name="seasonFilter" value="Soft Summer">
+                        <span>Soft Summer</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Autumn Section -->
+            <div class="section">
+                <h3 class="section-header autumn-header">🍂 Autumn</h3>
+                <div class="grid">
+                    <label class="radio-label autumn">
+                        <input type="radio" name="seasonFilter" value="Soft Autumn">
+                        <span>Soft Autumn</span>
+                    </label>
+                    <label class="radio-label autumn">
+                        <input type="radio" name="seasonFilter" value="True Autumn">
+                        <span>True Autumn</span>
+                    </label>
+                    <label class="radio-label autumn grid-full">
+                        <input type="radio" name="seasonFilter" value="Dark Autumn">
+                        <span>Dark Autumn</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="buttons">
+            <button id="refresh-analysis" class="btn btn-primary">
+                Refresh Analysis
+            </button>
+            
+            <!-- Status indicator -->
+            <div id="status" class="status"></div>
+        </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+</body>
+</html>

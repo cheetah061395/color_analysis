@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Generate Icon</title>
+</head>
+
+<body>
+    <canvas id="canvas" width="128" height="128"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Draw four quadrants representing the seasons
+        // Spring - top left (light warm green)
+        ctx.fillStyle = '#98D982';
+        ctx.fillRect(0, 0, 64, 64);
+
+        // Summer - top right (soft cool blue)
+        ctx.fillStyle = '#87CEEB';
+        ctx.fillRect(64, 0, 64, 64);
+
+        // Autumn - bottom left (warm orange)
+        ctx.fillStyle = '#CD853F';
+        ctx.fillRect(0, 64, 64, 64);
+
+        // Winter - bottom right (deep cool purple)
+        ctx.fillStyle = '#4B0082';
+        ctx.fillRect(64, 64, 64, 64);
+
+        // Add text "CS" in the center
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 48px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.strokeStyle = 'black';
+        ctx.lineWidth = 3;
+        ctx.strokeText('CS', 64, 64);
+        ctx.fillText('CS', 64, 64);
+
+        // Instructions
+        document.body.innerHTML += '<br><br><p>Right-click the image above and save it as "icon.png" in the extension folder.</p>';
+    </script>
+</body>
+
+</html>

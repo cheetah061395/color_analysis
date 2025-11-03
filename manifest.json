@@ -1,0 +1,44 @@
+{
+    "manifest_version": 3,
+    "name": "Color Season Analyzer",
+    "version": "1.0.0",
+    "description": "Analyzes clothing colors and identifies their color season",
+    "permissions": [
+      "activeTab",
+      "storage"
+    ],
+    "host_permissions": [
+      "https://*/*",
+      "http://*/*"
+    ],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "action": {
+      "default_popup": "popup.html",
+      "default_title": "Color Season Analyzer"
+    },
+    "content_scripts": [ 
+      {
+        "matches": [
+          "https://*.amazon.com/*",
+          "https://*.amazon.co.uk/*",
+          "https://*.zara.com/*",
+          "https://*.hm.com/*",
+          "https://*.nordstrom.com/*",
+          "https://*.asos.com/*",
+          "https://*.target.com/*",
+          "https://*.macys.com/*",
+          "https://*.shopbop.com/*",
+          "https://*.net-a-porter.com/*"
+        ],
+        "js": ["content.js"],
+        "run_at": "document_idle" 
+      }
+    ],
+    "icons": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  }
