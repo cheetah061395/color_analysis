@@ -1,44 +1,137 @@
 {
-    "manifest_version": 3,
-    "name": "Color Season Analyzer",
-    "version": "1.0.0",
-    "description": "Analyzes clothing colors and identifies their color season",
-    "permissions": [
-      "activeTab",
-      "storage"
-    ],
-    "host_permissions": [
-      "https://*/*",
-      "http://*/*"
-    ],
-    "background": {
-      "service_worker": "background.js"
-    },
-    "action": {
-      "default_popup": "popup.html",
-      "default_title": "Color Season Analyzer"
-    },
-    "content_scripts": [ 
-      {
-        "matches": [
-          "https://*.amazon.com/*",
-          "https://*.amazon.co.uk/*",
-          "https://*.zara.com/*",
-          "https://*.hm.com/*",
-          "https://*.nordstrom.com/*",
-          "https://*.asos.com/*",
-          "https://*.target.com/*",
-          "https://*.macys.com/*",
-          "https://*.shopbop.com/*",
-          "https://*.net-a-porter.com/*"
-        ],
-        "js": ["content.js"],
-        "run_at": "document_idle" 
-      }
-    ],
-    "icons": {
-      "16": "icon.png",
-      "48": "icon.png",
-      "128": "icon.png"
+  "manifest_version": 3,
+  "name": "Color Season Analyzer",
+  "version": "1.0.0",
+  "description": "Analyzes clothing colors and identifies their color season",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Color Season Analyzer"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.amazon.com/*",
+        "https://*.amazon.co.uk/*",
+        "https://*.zara.com/*",
+        "https://*.hm.com/*",
+        "https://*.nordstrom.com/*",
+        "https://*.asos.com/*",
+        "https://*.target.com/*",
+        "https://*.macys.com/*",
+        "https://*.shopbop.com/*",
+        "https://*.net-a-porter.com/*",
+        "https://*.saksfifthavenue.com/*",
+        "https://*.walmart.com/*",
+        "https://*.kohls.com/*",
+        "https://*.jcpenney.com/*",
+        "https://*.forever21.com/*",
+        "https://*.gap.com/*",
+        "https://*.oldnavy.com/*",
+        "https://*.urbanoutfitters.com/*",
+        "https://*.anthropologie.com/*",
+        "https://*.shein.com/*",
+        "https://*.boohoo.com/*",
+        "https://*.prettylittlething.com/*",
+        "https://*.fashionnova.com/*",
+        "https://*.romwe.com/*",
+        "https://*.zaful.com/*",
+        "https://*.missguided.com/*",
+        "https://*.nastygal.com/*",
+        "https://*.lululemon.com/*",
+        "https://*.nike.com/*",
+        "https://*.adidas.com/*",
+        "https://*.athleta.com/*",
+        "https://*.aloyoga.com/*",
+        "https://*.outdoorvoices.com/*",
+        "https://*.underarmour.com/*",
+        "https://*.girlfriend.com/*",
+        "https://*.gymshark.com/*",
+        "https://*.beyondyoga.com/*",
+        "https://*.bloomingdales.com/*",
+        "https://*.bergdorfgoodman.com/*",
+        "https://*.neimanmarcus.com/*",
+        "https://*.nordstromrack.com/*",
+        "https://*.saksoff5th.com/*",
+        "https://*.ssense.com/*",
+        "https://*.farfetch.com/*",
+        "https://*.mytheresa.com/*",
+        "https://*.matchesfashion.com/*",
+        "https://*.freepeople.com/*",
+        "https://*.revolve.com/*",
+        "https://*.reformation.com/*",
+        "https://*.everlane.com/*",
+        "https://*.madewell.com/*",
+        "https://*.jcrew.com/*",
+        "https://*.bananarepublic.com/*",
+        "https://*.anntaylor.com/*",
+        "https://*.loft.com/*",
+        "https://*.express.com/*",
+        "https://*.etsy.com/*",
+        "https://*.poshmark.com/*",
+        "https://*.thredup.com/*",
+        "https://*.therealreal.com/*",
+        "https://*.vestiairecollective.com/*",
+        "https://*.renttherunway.com/*",
+        "https://*.stitchfix.com/*",
+        "https://*.trunkclub.com/*",
+        "https://*.goop.com/*",
+        "https://*.uniqlo.com/*",
+        "https://*.zalando.com/*",
+        "https://*.stories.com/*",
+        "https://*.cosstores.com/*",
+        "https://*.arket.com/*",
+        "https://*.mango.com/*",
+        "https://*.topshop.com/*",
+        "https://*.ganni.com/*",
+        "https://*.sezane.com/*",
+        "https://*.talbots.com/*",
+        "https://*.chicos.com/*",
+        "https://*.whbm.com/*",
+        "https://*.eileenfisher.com/*",
+        "https://*.coldwatercreek.com/*",
+        "https://*.softroseclothing.com/*",
+        "https://*.aritzia.com/*",
+        "https://*.realisationpar.com/*",
+        "https://*.staud.clothing/*",
+        "https://*.shopredress.com/*",
+        "https://*.shopspring.com/*",
+        "https://*.24s.com/*",
+        "https://*.luisaviaroma.com/*",
+        "https://*.theoutnet.com/*",
+        "https://*.modaoperandi.com/*",
+        "https://*.tjmaxx.com/*",
+        "https://*.marshalls.com/*",
+        "https://*.gilt.com/*",
+        "https://*.rue21.com/*",
+        "https://*.charlotterusse.com/*",
+        "https://*.rainbowshops.com/*",
+        "https://*.macysstyle.com/*",
+        "https://*.jcpstyle.com/*",
+        "https://*.dsw.com/*",
+        "https://*.payless.com/*",
+        "https://*.shoedazzle.com/*",
+        "https://*.justfab.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
     }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
   }
+}
