@@ -51,7 +51,7 @@ class SeasonFilterPopup {
         try {
             await chrome.storage.sync.set({ seasonFilter: 'all' });
         } catch (error) {
-            console.error('Error clearing saved filter:', error);
+            // Silently handle storage errors
         }
     }
 
@@ -59,7 +59,7 @@ class SeasonFilterPopup {
         try {
             await chrome.storage.sync.set({ seasonFilter: this.currentFilter });
         } catch (error) {
-            console.error('Error saving filter preference:', error);
+            // Silently handle storage errors
         }
     }
 
@@ -75,15 +75,11 @@ class SeasonFilterPopup {
                 throw new Error('No active tab found');
             }
 
-            console.log('Sending filter message:', this.currentFilter, 'to tab:', tab.id);
-
             // Send message to content script
             const response = await chrome.tabs.sendMessage(tab.id, {
                 action: 'applySeasonFilter',
                 filter: this.currentFilter
             });
-
-            console.log('Filter response:', response);
 
             // Success feedback
             const filterText = this.currentFilter === 'all' ? 'all seasons' : this.currentFilter;
@@ -95,7 +91,6 @@ class SeasonFilterPopup {
             }, 2000);
 
         } catch (error) {
-            console.error('Error applying filter:', error);
             
             // Check if it's a content script not found error
             if (error.message.includes('Could not establish connection')) {
@@ -138,7 +133,6 @@ class SeasonFilterPopup {
             }, 2000);
 
         } catch (error) {
-            console.error('Error refreshing analysis:', error);
             this.updateStatus('Error refreshing', 'error');
             
             setTimeout(() => {
@@ -192,12 +186,12 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Handle extension errors gracefully
-window.addEventListener('error', (event) => {
-    console.error('Popup error:', event.error);
+window.addEventListener('error', () => {
+    // Silently handle popup errors in production
 });
 
 // Handle unhandled promise rejections
 window.addEventListener('unhandledrejection', (event) => {
-    console.error('Unhandled promise rejection:', event.reason);
+    // Silently handle promise rejections in production
     event.preventDefault();
 });

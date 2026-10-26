@@ -1,0 +1,7 @@
+
+# Local secrets, backups and OS/editor files
+.env
+.env.*
+*.bak
+.DS_Store
+*.zip

@@ -953,7 +953,7 @@ async function createbadge(clothingItem) {
     container.appendChild(badge);
 
     } catch (error) {
-        console.error('Error creating badge:', error);
+        // Silently handle badge creation errors
     }
 }
 
@@ -967,7 +967,6 @@ async function init() {
             try {
                 await createbadge(item);
             } catch (error) {
-                console.error('Error creating badge for item:', error);
                 // Continue processing other items
             }
         });
@@ -977,7 +976,7 @@ async function init() {
         // Ensure all badges are visible by default (show all seasons)
         applySeasonFilter('all');
     } catch (error) {
-        console.error('Error initializing color analysis:', error);
+        // Silently handle initialization errors
     }
 }
 
@@ -1019,7 +1018,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
             sendResponse({ success: true });
         }
     } catch (error) {
-        console.error('Error handling popup message:', error);
         sendResponse({ success: false, error: error.message });
     }
     
@@ -1088,9 +1086,9 @@ async function refreshAnalysis() {
         // Re-run analysis
         await init();
         
-        console.log('Analysis refreshed successfully');
+        // Analysis refreshed successfully
     } catch (error) {
-        console.error('Error refreshing analysis:', error);
+        // Silently handle refresh errors
     }
 }
 

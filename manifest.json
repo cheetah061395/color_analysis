@@ -1,15 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Color Season Analyzer",
-  "version": "1.0.0",
-  "description": "Analyzes clothing colors and identifies their color season",
+  "version": "0.0.1",
+  "description": "Find your perfect color palette! Tells you whether a clothing item is Winter, Spring, Summer, or Autumn season.",
+  "author": "Color Season Solutions",
+  "homepage_url": "https://github.com/yourusername/color-season-analyzer",
   "permissions": [
     "activeTab",
     "storage"
-  ],
-  "host_permissions": [
-    "https://*/*",
-    "http://*/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -133,5 +131,8 @@
     "16": "icon.png",
     "48": "icon.png",
     "128": "icon.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
   }
 }
